@@ -1,0 +1,968 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #070809;
+  --panel: #0d0f11;
+  --panel-2: #111417;
+
+  --white: #f5f5f2;
+  --gray: #9ca1a8;
+  --muted: #5f656c;
+
+  --line: #25292e;
+  --line-light: #343a40;
+
+  --accent: #c8f36b;
+  --accent-dark: #a9d94c;
+}
+
+/* =========================================
+   PAGE
+========================================= */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: var(--bg);
+}
+
+.registration-page {
+  width: 100vw;
+  height: 100vh;
+
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px 40px;
+
+  color: var(--white);
+
+  background:
+    radial-gradient(700px 600px at 80% 50%,
+      rgba(200, 243, 107, 0.055),
+      transparent 70%),
+    radial-gradient(600px 500px at 15% 20%,
+      rgba(255, 255, 255, 0.018),
+      transparent 70%),
+    var(--bg);
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.registration-layout {
+  width: min(1080px, 100%);
+
+  display: grid;
+
+  grid-template-columns: 390px 560px;
+
+  gap: 65px;
+
+  align-items: center;
+
+  margin: 0 auto;
+}
+
+/* =========================================
+   LEFT INTRO
+========================================= */
+
+.registration-intro {
+  width: 100%;
+  max-width: 390px;
+
+  padding: 20px 10px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================================
+   BRAND MARK
+========================================= */
+
+.brand-mark {
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 4px;
+
+  width: 35px;
+  height: 27px;
+
+  margin: 0 0 45px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+.brand-mark span {
+  display: block;
+
+  width: 8px;
+
+  background: var(--accent);
+
+  border-radius: 2px;
+}
+
+.brand-mark span:nth-child(1) {
+  height: 13px;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 21px;
+}
+
+.brand-mark span:nth-child(3) {
+  height: 27px;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+.eyebrow {
+  margin: 0 0 15px;
+
+  color: var(--accent);
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 2.5px;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.registration-intro h1 {
+  margin: 0;
+
+  color: var(--white);
+
+  font-size: 52px;
+
+  line-height: 0.98;
+
+  font-weight: 650;
+
+  letter-spacing: -2.8px;
+}
+
+.registration-intro h1 span {
+  color: var(--accent);
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.intro-text {
+  max-width: 330px;
+
+  margin: 20px 0 0;
+
+  color: var(--gray);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+/* =========================================
+   INTRO FOOTER
+========================================= */
+
+.intro-footer {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 30px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+
+  letter-spacing: 0.4px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  background: var(--accent);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px rgba(200, 243, 107, 0.45);
+}
+
+/* =========================================
+   RIGHT FORM
+========================================= */
+
+#userForm {
+  width: 560px;
+  max-width: 560px;
+
+  max-height: calc(100vh - 50px);
+
+  overflow-y: auto;
+
+  padding: 30px 34px;
+
+  background:
+    linear-gradient(145deg,
+      rgba(16, 18, 20, 0.98),
+      rgba(11, 13, 15, 0.98));
+
+  border: 1px solid var(--line);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.01);
+
+  position: relative;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--line-light) transparent;
+}
+
+#userForm::-webkit-scrollbar {
+  width: 5px;
+}
+
+#userForm::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#userForm::-webkit-scrollbar-thumb {
+  background: var(--line-light);
+
+  border-radius: 10px;
+}
+
+/* TOP ACCENT LINE */
+
+#userForm::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 10%;
+
+  width: 80%;
+  height: 1px;
+
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(200, 243, 107, 0.7),
+      transparent);
+}
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.form-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  padding-bottom: 22px;
+
+  margin-bottom: 22px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.form-step {
+  color: var(--accent);
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.form-header h2 {
+  margin: 9px 0 6px;
+
+  color: var(--white);
+
+  font-size: 22px;
+
+  font-weight: 650;
+
+  letter-spacing: -0.6px;
+}
+
+.form-header p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+.form-number {
+  color: #292e33;
+
+  font-size: 40px;
+
+  line-height: 1;
+
+  font-weight: 800;
+
+  letter-spacing: -2.5px;
+}
+
+/* =========================================
+   INPUT GROUP
+========================================= */
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--gray);
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-number {
+  position: absolute;
+
+  left: 15px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #454b51;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.input-wrapper input {
+  width: 100%;
+
+  height: 49px;
+
+  padding: 0 15px 0 44px;
+
+  background: var(--panel);
+
+  color: var(--white);
+
+  border: 1px solid var(--line);
+
+  border-radius: 8px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.input-wrapper input:hover {
+  background: var(--panel-2);
+
+  border-color: var(--line-light);
+}
+
+.input-wrapper input:focus {
+  background: var(--panel-2);
+
+  border-color: var(--accent);
+
+  box-shadow:
+    0 0 0 3px rgba(200, 243, 107, 0.05);
+}
+
+.input-wrapper input::placeholder {
+  color: #555c63;
+}
+
+/* =========================================
+   FILE UPLOAD
+========================================= */
+
+.file-dropzone {
+  min-height: 112px;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 18px;
+
+  background: var(--panel);
+
+  border: 1px dashed #343a40;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.file-dropzone:hover {
+  background: var(--panel-2);
+
+  border-color: var(--accent);
+}
+
+.file-dropzone input[type="file"] {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  cursor: pointer;
+
+  z-index: 5;
+}
+
+/* =========================================
+   UPLOAD CONTENT
+========================================= */
+
+.upload-content {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.upload-icon {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #15191d;
+
+  border: 1px solid var(--line-light);
+
+  border-radius: 50%;
+
+  color: var(--accent);
+}
+
+.upload-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.preview-img {
+  width: 50px;
+  height: 50px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  border: 2px solid var(--accent);
+}
+
+.upload-text {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.upload-text strong {
+  max-width: 210px;
+
+  overflow: hidden;
+
+  color: var(--white);
+
+  font-size: 11px;
+
+  font-weight: 650;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+.upload-text span {
+  color: var(--muted);
+
+  font-size: 8px;
+}
+
+.upload-action {
+  flex-shrink: 0;
+
+  padding: 8px 11px;
+
+  color: var(--white);
+
+  background: #171b20;
+
+  border: 1px solid var(--line-light);
+
+  border-radius: 6px;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   FORM ACTION
+========================================= */
+
+.form-action {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-top: 21px;
+
+  padding-top: 19px;
+
+  border-top: 1px solid var(--line);
+}
+
+.action-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 8px;
+
+  line-height: 1.4;
+}
+
+.action-dot {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  background: var(--accent);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 8px rgba(200, 243, 107, 0.4);
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+#submitBtn {
+  min-width: 160px;
+
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 16px;
+
+  padding: 0 16px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: var(--accent);
+
+  color: #0a0c08;
+
+  font-family: inherit;
+
+  font-size: 8px;
+
+  font-weight: 850;
+
+  letter-spacing: 1.2px;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#submitBtn:hover {
+  background: var(--accent-dark);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 30px rgba(200, 243, 107, 0.15);
+}
+
+#submitBtn:active {
+  transform: translateY(0);
+}
+
+#submitBtn:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+.button-arrow {
+  font-size: 16px;
+
+  line-height: 1;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.form-message {
+  margin: 12px 0 0;
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.form-message.success {
+  color: #34d399;
+}
+
+.form-message.error {
+  color: #fb7185;
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .registration-layout {
+    grid-template-columns: 330px minmax(0, 540px);
+
+    gap: 40px;
+  }
+
+  #userForm {
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .registration-intro h1 {
+    font-size: 46px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+  html,
+  body {
+    overflow: auto;
+  }
+
+  .registration-page {
+    width: 100%;
+
+    min-height: 100vh;
+
+    height: auto;
+
+    padding: 30px 20px;
+  }
+
+  .registration-layout {
+    width: 100%;
+
+    max-width: 600px;
+
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .registration-intro {
+    max-width: 100%;
+
+    padding: 0;
+
+    align-items: center;
+
+    text-align: center;
+  }
+
+  .brand-mark {
+    margin-bottom: 30px;
+  }
+
+  .intro-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .intro-footer {
+    justify-content: center;
+  }
+
+  #userForm {
+    width: 100%;
+
+    max-width: 600px;
+
+    max-height: none;
+
+    overflow: visible;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .registration-page {
+    padding: 20px 14px;
+  }
+
+  .registration-layout {
+    gap: 25px;
+  }
+
+  .registration-intro h1 {
+    font-size: 42px;
+
+    letter-spacing: -2px;
+  }
+
+  .intro-text {
+    max-width: 300px;
+
+    font-size: 11px;
+  }
+
+  #userForm {
+    padding: 25px 19px;
+
+    border-radius: 15px;
+  }
+
+  .form-header {
+    margin-bottom: 20px;
+
+    padding-bottom: 20px;
+  }
+
+  .form-header h2 {
+    font-size: 20px;
+  }
+
+  .form-number {
+    font-size: 34px;
+  }
+
+  .file-dropzone {
+    min-height: 110px;
+
+    padding: 16px;
+  }
+
+  .upload-action {
+    display: none;
+  }
+
+  .form-action {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .action-info {
+    justify-content: center;
+  }
+
+  #submitBtn {
+    width: 100%;
+  }
+
+  .form-message {
+    text-align: center;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .registration-page {
+    padding: 15px 10px;
+  }
+
+  .registration-intro h1 {
+    font-size: 38px;
+  }
+
+  #userForm {
+    padding: 22px 16px;
+
+    border-radius: 13px;
+  }
+
+  .form-header h2 {
+    font-size: 19px;
+  }
+
+  .form-header p {
+    font-size: 9px;
+  }
+
+  .form-number {
+    font-size: 30px;
+  }
+
+  .input-wrapper input {
+    height: 47px;
+  }
+
+  .file-dropzone {
+    padding: 14px;
+  }
+
+  .upload-icon,
+  .preview-img {
+    width: 46px;
+    height: 46px;
+  }
+}
